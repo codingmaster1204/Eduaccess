@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EduAccess</title>
+<meta name="claude:search" content="EduAccess is a one-page website for Indian students that gathers free learning resources, government scholarships and skill courses. Visitors search and filter resources, run a scholarship eligibility checker by class, category, gender and family income, read FAQs and switch between English and Hindi. Looks like a clean blue and white education portal.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: sticky header, then stacked sections on one page; each section is one of the five "pages" in the plan */
+:root{
+  --bg:#f3f7fc; --surface:#ffffff; --ink:#0f1f3a; --muted:#475a78; --line:#d7e1ef;
+  --brand:#1747c4; --brand-ink:#ffffff; --brand-soft:#e4ecfd; --accent:#b45309; --accent-soft:#fdf0d9;
+  --ok:#15693a; --ok-soft:#e2f4e9;
+  --f-head:'Space Grotesk','Noto Sans Devanagari',system-ui,sans-serif;
+  --f-body:'Inter','Noto Sans Devanagari',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1424; --surface:#121f36; --ink:#e8eefb; --muted:#9db0cf; --line:#233453;
+  --brand:#7ea2ff; --brand-ink:#0b1424; --brand-soft:#17284a; --accent:#f5b45a; --accent-soft:#3a2a12;
+  --ok:#6fd49a; --ok-soft:#12301f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1424; --surface:#121f36; --ink:#e8eefb; --muted:#9db0cf; --line:#233453;
+  --brand:#7ea2ff; --brand-ink:#0b1424; --brand-soft:#17284a; --accent:#f5b45a; --accent-soft:#3a2a12;
+  --ok:#6fd49a; --ok-soft:#12301f; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:7.5rem}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-head);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.9rem,6vw,3rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.01em}
+h3{font-size:1.05rem}
+p{margin:0}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line);
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px}
+.brand{font:700 1.35rem var(--f-head);color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.brand span{color:var(--brand)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--muted);padding:6px 12px;font:600 .85rem var(--f-body);cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:6px 0 8px;scrollbar-width:none}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem;padding:6px 12px;border-radius:8px}
+nav a:hover{background:var(--brand-soft);color:var(--ink)}
+section{padding-block:48px}
+.eyebrow{font:600 .75rem var(--f-body);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.lead{color:var(--muted);max-width:62ch;margin-top:10px}
+.hero{padding-block:44px 36px}
+.hero p.lead{font-size:1.07rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font:600 .98rem var(--f-body);text-decoration:none;border:1.5px solid var(--brand);cursor:pointer}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:transparent;color:var(--brand)}
+.quote{margin-top:28px;border-left:4px solid var(--accent);padding:4px 0 4px 16px;color:var(--muted);max-width:62ch;font-size:.95rem}
+.quote b{color:var(--ink);font-weight:600}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.card p{color:var(--muted);font-size:.93rem}
+.card a.go{margin-top:auto;font-weight:600;font-size:.92rem;padding-top:4px}
+.map .card{gap:6px}
+.map .from{font-size:.82rem;color:var(--accent);font-weight:600;text-decoration:line-through;text-decoration-thickness:1px}
+.map .to{font:700 1.05rem var(--f-head)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+input[type=search],input[type=text],input[type=email],select,textarea{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:400 1rem var(--f-body);padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+.search{flex:1 1 240px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:500 .88rem var(--f-body);cursor:pointer;min-height:38px}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand);margin-right:6px}
+.tag.warm{background:var(--accent-soft);color:var(--accent)}
+.checker{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:22px}
+.form{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:14px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:.92rem;min-width:0}
+.check{flex-direction:row;align-items:center;gap:10px;font-weight:400}
+.check input{width:20px;height:20px;accent-color:var(--brand)}
+.results{margin-top:20px}
+.results h3{margin-bottom:10px}
+.hit{border:1px solid var(--line);border-left:5px solid var(--ok);background:var(--ok-soft);border-radius:10px;padding:14px;margin-top:10px}
+.hit p{color:var(--ink);font-size:.93rem}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:14px;color:var(--muted);font-size:.93rem}
+.note{font-size:.85rem;color:var(--muted);margin-top:12px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:10px}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--muted);margin-top:8px;font-size:.95rem}
+.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.ok{color:var(--ok);font-weight:600;margin-top:10px}
+footer{border-top:1px solid var(--line);padding-block:28px 36px;color:var(--muted);font-size:.9rem}
+footer strong{color:var(--ink);font-family:var(--f-head)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#home">Edu<span>Access</span></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="l-en" aria-pressed="true">English</button>
+        <button type="button" id="l-hi" aria-pressed="false">हिन्दी</button>
+        <button type="button" id="l-mr" aria-pressed="false">मराठी</button>
+      </div>
+    </div>
+    <nav aria-label="Main">
+      <a href="#home" data-i="nav_home">Home</a>
+      <a href="#learn" data-i="nav_learn">Free learning</a>
+      <a href="#scholarships" data-i="nav_sch">Scholarships</a>
+      <a href="#skills" data-i="nav_skill">Skills</a>
+      <a href="#help" data-i="nav_help">Help</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="home" class="hero">
+    <div class="eyebrow" data-i="eyebrow">Technology for citizen empowerment</div>
+    <h1 data-i="hero_h">Every student should know what help is available.</h1>
+    <p class="lead" data-i="hero_p">EduAccess puts free lessons, government scholarships and skill courses in one place, so a student can keep studying without expensive coaching.</p>
+    <div class="btns">
+      <a class="btn primary" href="#scholarships" data-i="cta1">Check my scholarship</a>
+      <a class="btn ghost" href="#learn" data-i="cta2">Browse free learning</a>
+    </div>
+    <p class="quote" data-i="quote"><b>The problem:</b> A student from a village wants to continue education but cannot afford coaching classes, and does not know about government scholarship schemes.</p>
+
+    <div class="grid map" style="margin-top:28px">
+      <div class="card"><span class="from" data-i="p1a">Cannot afford coaching</span><span class="to" data-i="p1b">Free lessons and notes</span><p data-i="p1c">Textbooks, video lectures and TV classes from government and open platforms.</p><a class="go" href="#learn" data-i="p1d">See free learning</a></div>
+      <div class="card"><span class="from" data-i="p2a">Does not know about schemes</span><span class="to" data-i="p2b">Scholarship finder</span><p data-i="p2c">Answer five simple questions and see which schemes you may qualify for.</p><a class="go" href="#scholarships" data-i="p2d">Check eligibility</a></div>
+      <div class="card"><span class="from" data-i="p3a">Low digital confidence</span><span class="to" data-i="p3b">Skill courses</span><p data-i="p3c">Free digital literacy and job skill training that builds confidence.</p><a class="go" href="#skills" data-i="p3d">See skill courses</a></div>
+    </div>
+  </section>
+
+  <section id="learn">
+    <div class="eyebrow" data-i="learn_e">Free learning</div>
+    <h2 data-i="learn_h">Learn for free, from school to college</h2>
+    <p class="lead" data-i="learn_p">Every link below is a government or non-profit platform. Most work on a phone and many offer Hindi and other Indian languages.</p>
+    <div class="tools">
+      <input class="search" type="search" id="lsearch" data-ph="search_ph" placeholder="Search, for example maths or engineering" aria-label="Search free learning">
+      <div class="chips" id="lchips">
+        <button class="chip" type="button" data-f="all" aria-pressed="true" data-i="f_all">All</button>
+        <button class="chip" type="button" data-f="school" aria-pressed="false" data-i="f_school">School</button>
+        <button class="chip" type="button" data-f="college" aria-pressed="false" data-i="f_college">College</button>
+        <button class="chip" type="button" data-f="tv" aria-pressed="false" data-i="f_tv">TV and books</button>
+        <button class="chip" type="button" data-f="eng" aria-pressed="false" data-i="f_eng">Engineering</button>
+        <button class="chip" type="button" data-f="hsc" aria-pressed="false" data-i="f_hsc">Class 11-12 (HSC, CBSE)</button>
+        <button class="chip" type="button" data-f="lec" aria-pressed="false" data-i="f_lec">Video lectures</button>
+      </div>
+    </div>
+    <div class="grid" id="lgrid"></div>
+  </section>
+
+  <section id="scholarships">
+    <div class="eyebrow" data-i="sch_e">Scholarships</div>
+    <h2 data-i="sch_h">Find government scholarships you may qualify for</h2>
+    <p class="lead" data-i="sch_p">This checker gives a first idea using the usual rules of central schemes. Final eligibility and dates are decided on the official portal.</p>
+
+    <form class="checker" id="chk" novalidate>
+      <h3 data-i="chk_h">Check my scholarship</h3>
+      <div class="form">
+        <label><span data-i="l_level">I am studying in</span>
+          <select id="level">
+            <option value="school" data-i="o_school">Class 9 or 10</option>
+            <option value="senior" data-i="o_senior">Class 11 or 12</option>
+            <option value="college" data-i="o_college">College degree</option>
+            <option value="tech" data-i="o_tech">Diploma, engineering or other technical course</option>
+          </select></label>
+        <label><span data-i="l_cat">Category</span>
+          <select id="cat">
+            <option value="general" data-i="o_gen">General</option>
+            <option value="ews" data-i="o_ews">EWS (general category, certificate needed)</option>
+            <option value="obc" data-i="o_obc">OBC</option>
+            <option value="sc" data-i="o_sc">SC</option>
+            <option value="st" data-i="o_st">ST</option>
+            <option value="minority" data-i="o_min">Minority community (Muslim, Christian, Sikh, Buddhist, Jain, Parsi)</option>
+          </select></label>
+        <label><span data-i="l_gender">Gender</span>
+          <select id="gender">
+            <option value="f" data-i="o_f">Female</option>
+            <option value="m" data-i="o_m">Male</option>
+            <option value="o" data-i="o_o">Other</option>
+          </select></label>
+        <label><span data-i="l_income">Family income per year</span>
+          <select id="income">
+            <option value="1" data-i="o_i1">Up to ₹1 lakh</option>
+            <option value="2.5" selected data-i="o_i2">₹1 lakh to ₹2.5 lakh</option>
+            <option value="3.5" data-i="o_i3">₹2.5 lakh to ₹3.5 lakh</option>
+            <option value="4.5" data-i="o_i4">₹3.5 lakh to ₹4.5 lakh</option>
+            <option value="8" data-i="o_i5">₹4.5 lakh to ₹8 lakh</option>
+            <option value="99" data-i="o_i6">More than ₹8 lakh</option>
+          </select></label>
+      </div>
+      <div class="form" style="margin-top:14px">
+        <label><span data-i="l_state">State where I study</span>
+          <select id="state">
+            <option value="mh" data-i="o_mh">Maharashtra</option>
+            <option value="other" data-i="o_ostate">Another state</option>
+          </select></label>
+        <label><span data-i="l_top">My Class 12 marks compared with my board</span>
+          <select id="top">
+            <option value="0" data-i="o_t0">Not in the top 20%</option>
+            <option value="20" data-i="o_t20">Top 20%</option>
+            <option value="1" data-i="o_t1">Top 1%</option>
+          </select></label>
+        <label><span data-i="l_special">Special situation</span>
+          <select id="special">
+            <option value="none" data-i="o_sp0">None</option>
+            <option value="disability" data-i="o_sp1">Disability of 40% or more</option>
+            <option value="orphan" data-i="o_sp2">Orphan, or lost a parent to Covid-19, or parent martyred in the Armed Forces</option>
+          </select></label>
+      </div>
+      <div class="btns"><button class="btn primary" type="submit" data-i="btn_check">Show my schemes</button></div>
+      <div class="results" id="res" aria-live="polite"></div>
+    </form>
+
+    <h3 style="margin-top:36px" data-i="browse_h">All schemes</h3>
+    <div class="tools">
+      <input class="search" type="search" id="ssearch" data-ph="ssearch_ph" placeholder="Search schemes" aria-label="Search scholarships">
+      <div class="chips" id="schips">
+        <button class="chip" type="button" data-f="all" aria-pressed="true" data-i="f_all">All</button>
+        <button class="chip" type="button" data-f="sc" aria-pressed="false">SC</button>
+        <button class="chip" type="button" data-f="st" aria-pressed="false">ST</button>
+        <button class="chip" type="button" data-f="obc" aria-pressed="false">OBC</button>
+        <button class="chip" type="button" data-f="minority" aria-pressed="false" data-i="f_min">Minority</button>
+        <button class="chip" type="button" data-f="girls" aria-pressed="false" data-i="f_girls">Girls</button>
+        <button class="chip" type="button" data-f="merit" aria-pressed="false" data-i="f_merit">Merit</button>
+        <button class="chip" type="button" data-f="ebc" aria-pressed="false">EBC</button>
+        <button class="chip" type="button" data-f="ews" aria-pressed="false">EWS</button>
+        <button class="chip" type="button" data-f="mh" aria-pressed="false" data-i="f_mh">Maharashtra</button>
+        <button class="chip" type="button" data-f="special" aria-pressed="false" data-i="f_special">Disability and orphans</button>
+      </div>
+    </div>
+    <div class="grid" id="sgrid"></div>
+    <p class="note" data-i="sch_note">Application dates change every year. Open the National Scholarship Portal for current dates, and also ask your state education department about state schemes.</p>
+    <div class="btns"><a class="btn ghost" href="https://scholarships.gov.in" target="_blank" rel="noopener" data-i="nsp">Open National Scholarship Portal</a> <a class="btn ghost" href="https://mahadbt.maharashtra.gov.in" target="_blank" rel="noopener" data-i="mdbt">Open MahaDBT (Maharashtra)</a></div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow" data-i="skill_e">Skill development</div>
+    <h2 data-i="skill_h">Build skills for work and digital life</h2>
+    <p class="lead" data-i="skill_p">Short, free or low-cost courses that help students use technology with confidence and prepare for jobs.</p>
+    <div class="grid" id="kgrid"></div>
+  </section>
+
+  <section id="help">
+    <div class="eyebrow" data-i="help_e">Help</div>
+    <h2 data-i="help_h">Questions and support</h2>
+    <div class="two" style="margin-top:22px">
+      <div>
+        <h3 data-i="faq_h">Common questions</h3>
+        <details><summary data-i="q1">Is EduAccess free to use?</summary><p data-i="a1">Yes. EduAccess does not charge anything and does not ask for your documents. It only points you to official and open platforms.</p></details>
+        <details><summary data-i="q2">Do I apply for a scholarship on EduAccess?</summary><p data-i="a2">No. EduAccess helps you find schemes. You apply on the official portal, which is linked on every card.</p></details>
+        <details><summary data-i="q3">What documents are usually needed?</summary><p data-i="a3">Commonly an Aadhaar number, bank account in your name, income certificate, caste certificate if applicable, and your latest marksheet. Each scheme lists its own requirements.</p></details>
+        <details><summary data-i="q4">I have a weak internet connection. What can I use?</summary><p data-i="a4">SWAYAM Prabha TV channels and NCERT textbooks work without video streaming. Download PDFs once and read them offline.</p></details>
+      </div>
+      <form id="contact" novalidate>
+        <h3 data-i="c_h">Ask us a question</h3>
+        <div class="form" style="grid-template-columns:1fr">
+          <label><span data-i="c_name">Your name</span><input type="text" id="cname" autocomplete="name"></label>
+          <label><span data-i="c_mail">Email or phone</span><input type="text" id="cmail"></label>
+          <label><span data-i="c_msg">Your question</span><textarea id="cmsg"></textarea></label>
+        </div>
+        <div class="btns"><button class="btn primary" type="submit" data-i="c_send">Send question</button></div>
+        <p class="ok" id="cok" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>EduAccess</strong> · <span data-i="eyebrow">Technology for citizen empowerment</span></p>
+    <p style="margin-top:6px" data-i="foot">Customer service: eduaccessqueries@gmail.com. Information is for guidance only. Always confirm dates and rules on the official portal.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+var T={
+en:{
+nav_home:"Home",nav_learn:"Free learning",nav_sch:"Scholarships",nav_skill:"Skills",nav_help:"Help",
+eyebrow:"Technology for citizen empowerment",
+hero_h:"Every student should know what help is available.",
+hero_p:"EduAccess puts free lessons, government scholarships and skill courses in one place, so a student can keep studying without expensive coaching.",
+cta1:"Check my scholarship",cta2:"Browse free learning",
+quote:"<b>The problem:</b> A student from a village wants to continue education but cannot afford coaching classes, and does not know about government scholarship schemes.",
+p1a:"Cannot afford coaching",p1b:"Free lessons and notes",p1c:"Textbooks, video lectures and TV classes from government and open platforms.",p1d:"See free learning",
+p2a:"Does not know about schemes",p2b:"Scholarship finder",p2c:"Answer five simple questions and see which schemes you may qualify for.",p2d:"Check eligibility",
+p3a:"Low digital confidence",p3b:"Skill courses",p3c:"Free digital literacy and job skill training that builds confidence.",p3d:"See skill courses",
+learn_e:"Free learning",learn_h:"Learn for free, from school to college",
+learn_p:"Every link below is a government or non-profit platform. Most work on a phone and many offer Hindi and other Indian languages.",
+search_ph:"Search, for example maths or engineering",f_all:"All",f_school:"School",f_college:"College",f_tv:"TV and books",
+sch_e:"Scholarships",sch_h:"Find government scholarships you may qualify for",
+sch_p:"This checker gives a first idea using the usual rules of central schemes. Final eligibility and dates are decided on the official portal.",
+chk_h:"Check my scholarship",l_level:"I am studying in",o_school:"Class 9 or 10",o_senior:"Class 11 or 12",o_college:"College degree",o_tech:"Diploma, engineering or other technical course",
+l_cat:"Category",o_gen:"General",o_obc:"OBC",o_sc:"SC",o_st:"ST",o_min:"Minority community (Muslim, Christian, Sikh, Buddhist, Jain, Parsi)",
+l_gender:"Gender",o_f:"Female",o_m:"Male",o_o:"Other",l_income:"Family income per year",
+o_i1:"Up to ₹1 lakh",o_i2:"₹1 lakh to ₹2.5 lakh",o_i3:"₹2.5 lakh to ₹3.5 lakh",o_i4:"₹3.5 lakh to ₹4.5 lakh",o_i5:"₹4.5 lakh to ₹8 lakh",o_i6:"More than ₹8 lakh",
+l_top:"My Class 12 marks compared with my board",btn_check:"Show my schemes",
+browse_h:"All schemes",ssearch_ph:"Search schemes",f_min:"Minority",f_girls:"Girls",f_merit:"Merit",
+sch_note:"Application dates change every year. Open the National Scholarship Portal for current dates, and also ask your state education department about state schemes.",
+nsp:"Open National Scholarship Portal",
+skill_e:"Skill development",skill_h:"Build skills for work and digital life",skill_p:"Short, free or low-cost courses that help students use technology with confidence and prepare for jobs.",
+help_e:"Help",help_h:"Questions and support",faq_h:"Common questions",
+q1:"Is EduAccess free to use?",a1:"Yes. EduAccess does not charge anything and does not ask for your documents. It only points you to official and open platforms.",
+q2:"Do I apply for a scholarship on EduAccess?",a2:"No. EduAccess helps you find schemes. You apply on the official portal, which is linked on every card.",
+q3:"What documents are usually needed?",a3:"Commonly an Aadhaar number, bank account in your name, income certificate, caste certificate if applicable, and your latest marksheet. Each scheme lists its own requirements.",
+q4:"I have a weak internet connection. What can I use?",a4:"SWAYAM Prabha TV channels and NCERT textbooks work without video streaming. Download PDFs once and read them offline.",
+c_h:"Ask us a question",c_name:"Your name",c_mail:"Email or phone",c_msg:"Your question",c_send:"Send question",
+foot:"Customer service: eduaccessqueries@gmail.com. Information is for guidance only. Always confirm dates and rules on the official portal.",
+open:"Open website",apply:"Apply on official portal",who:"Who can apply",
+r_h:"Schemes that may match you",r_none:"No central scheme matched these answers. Many states run their own scholarships, so ask your school or the state education department, and read the full list below.",
+r_count:"matching",r_warn:"This is a guide only. Check the official rules before you apply.",
+thanks:"Thank you. Your question has been sent. We will reply soon.",
+c_need:"Please write your question first.",
+c_sending:"Sending...",
+c_fail:"Sorry, it could not be sent. Please check your internet and try again.",
+c_setup:"Form is not connected yet. Add your Formspree link (FORM_URL) or your email (EMAIL) in the code.",
+c_mailto:"Opening your email app. Please press Send there.",
+f_eng:"Engineering",f_hsc:"Class 11-12 (HSC, CBSE)",f_lec:"Video lectures",
+f_mh:"Maharashtra",f_special:"Disability and orphans",
+l_state:"State where I study",o_mh:"Maharashtra",o_ostate:"Another state",
+l_special:"Special situation",o_sp0:"None",o_sp1:"Disability of 40% or more",o_sp2:"Orphan, or lost a parent to Covid-19, or parent martyred in the Armed Forces",
+o_t0:"Not in the top 20%",o_t20:"Top 20%",o_t1:"Top 1%",
+o_ews:"EWS (general category, certificate needed)",mdbt:"Open MahaDBT (Maharashtra)"
+},
+hi:{
+nav_home:"होम",nav_learn:"मुफ़्त पढ़ाई",nav_sch:"छात्रवृत्ति",nav_skill:"कौशल",nav_help:"मदद",
+eyebrow:"नागरिक सशक्तिकरण के लिए तकनीक",
+hero_h:"हर छात्र को पता होना चाहिए कि उसके लिए कौन सी मदद उपलब्ध है।",
+hero_p:"EduAccess मुफ़्त पढ़ाई, सरकारी छात्रवृत्तियों और कौशल कोर्स की जानकारी एक जगह देता है, ताकि महंगी कोचिंग के बिना भी पढ़ाई जारी रखी जा सके।",
+cta1:"मेरी छात्रवृत्ति जाँचें",cta2:"मुफ़्त पढ़ाई देखें",
+quote:"<b>समस्या:</b> गाँव का एक छात्र पढ़ाई जारी रखना चाहता है, लेकिन कोचिंग का खर्च नहीं उठा सकता और उसे सरकारी छात्रवृत्ति योजनाओं की जानकारी नहीं है।",
+p1a:"कोचिंग का खर्च नहीं उठा सकते",p1b:"मुफ़्त पाठ और नोट्स",p1c:"सरकारी और खुले प्लेटफ़ॉर्म से पाठ्यपुस्तकें, वीडियो लेक्चर और टीवी कक्षाएँ।",p1d:"मुफ़्त पढ़ाई देखें",
+p2a:"योजनाओं की जानकारी नहीं",p2b:"छात्रवृत्ति खोजक",p2c:"पाँच आसान सवालों के जवाब दें और देखें कि आप किन योजनाओं के लिए पात्र हो सकते हैं।",p2d:"पात्रता जाँचें",
+p3a:"डिजिटल आत्मविश्वास की कमी",p3b:"कौशल कोर्स",p3c:"मुफ़्त डिजिटल साक्षरता और रोज़गार कौशल प्रशिक्षण, जिससे आत्मविश्वास बढ़ता है।",p3d:"कौशल कोर्स देखें",
+learn_e:"मुफ़्त पढ़ाई",learn_h:"स्कूल से कॉलेज तक मुफ़्त में पढ़ें",
+learn_p:"नीचे दिए सभी लिंक सरकारी या गैर-लाभकारी प्लेटफ़ॉर्म के हैं। ज़्यादातर फ़ोन पर चलते हैं और कई हिन्दी तथा अन्य भारतीय भाषाओं में हैं।",
+search_ph:"खोजें, जैसे गणित या इंजीनियरिंग",f_all:"सभी",f_school:"स्कूल",f_college:"कॉलेज",f_tv:"टीवी और किताबें",
+sch_e:"छात्रवृत्ति",sch_h:"वे सरकारी छात्रवृत्तियाँ खोजें जिनके लिए आप पात्र हो सकते हैं",
+sch_p:"यह जाँच केंद्र सरकार की योजनाओं के सामान्य नियमों से शुरुआती अंदाज़ा देती है। अंतिम पात्रता और तारीखें आधिकारिक पोर्टल पर तय होती हैं।",
+chk_h:"मेरी छात्रवृत्ति जाँचें",l_level:"मैं पढ़ रहा/रही हूँ",o_school:"कक्षा 9 या 10",o_senior:"कक्षा 11 या 12",o_college:"कॉलेज डिग्री",o_tech:"डिप्लोमा, इंजीनियरिंग या अन्य तकनीकी कोर्स",
+l_cat:"श्रेणी",o_gen:"सामान्य",o_obc:"ओबीसी",o_sc:"एससी",o_st:"एसटी",o_min:"अल्पसंख्यक समुदाय (मुस्लिम, ईसाई, सिख, बौद्ध, जैन, पारसी)",
+l_gender:"लिंग",o_f:"महिला",o_m:"पुरुष",o_o:"अन्य",l_income:"परिवार की वार्षिक आय",
+o_i1:"₹1 लाख तक",o_i2:"₹1 लाख से ₹2.5 लाख",o_i3:"₹2.5 लाख से ₹3.5 लाख",o_i4:"₹3.5 लाख से ₹4.5 लाख",o_i5:"₹4.5 लाख से ₹8 लाख",o_i6:"₹8 लाख से अधिक",
+l_top:"मेरे कक्षा 12 के अंक, मेरे बोर्ड की तुलना में",btn_check:"मेरी योजनाएँ दिखाएँ",
+browse_h:"सभी योजनाएँ",ssearch_ph:"योजनाएँ खोजें",f_min:"अल्पसंख्यक",f_girls:"छात्राएँ",f_merit:"मेधा",
+sch_note:"आवेदन की तारीखें हर साल बदलती हैं। ताज़ा तारीखों के लिए राष्ट्रीय छात्रवृत्ति पोर्टल देखें और राज्य की योजनाओं के बारे में अपने राज्य के शिक्षा विभाग से भी पूछें।",
+nsp:"राष्ट्रीय छात्रवृत्ति पोर्टल खोलें",
+skill_e:"कौशल विकास",skill_h:"काम और डिजिटल जीवन के लिए कौशल बनाएँ",skill_p:"छोटे, मुफ़्त या कम खर्च वाले कोर्स, जो छात्रों को तकनीक का आत्मविश्वास से उपयोग करना और नौकरी की तैयारी करना सिखाते हैं।",
+help_e:"मदद",help_h:"सवाल और सहायता",faq_h:"आम सवाल",
+q1:"क्या EduAccess का उपयोग मुफ़्त है?",a1:"हाँ। EduAccess कोई शुल्क नहीं लेता और आपके दस्तावेज़ नहीं माँगता। यह सिर्फ़ आपको आधिकारिक और खुले प्लेटफ़ॉर्म तक पहुँचाता है।",
+q2:"क्या मैं EduAccess पर छात्रवृत्ति के लिए आवेदन करता/करती हूँ?",a2:"नहीं। EduAccess योजनाएँ खोजने में मदद करता है। आवेदन आधिकारिक पोर्टल पर होता है, जिसका लिंक हर कार्ड पर है।",
+q3:"आमतौर पर कौन से दस्तावेज़ चाहिए?",a3:"आमतौर पर आधार नंबर, आपके नाम का बैंक खाता, आय प्रमाण पत्र, ज़रूरत होने पर जाति प्रमाण पत्र और आपकी ताज़ा अंकतालिका। हर योजना की अपनी ज़रूरतें होती हैं।",
+q4:"मेरा इंटरनेट कमज़ोर है। मैं क्या उपयोग करूँ?",a4:"स्वयं प्रभा टीवी चैनल और NCERT की किताबें वीडियो स्ट्रीमिंग के बिना भी चलती हैं। PDF एक बार डाउनलोड करके ऑफ़लाइन पढ़ें।",
+c_h:"हमसे सवाल पूछें",c_name:"आपका नाम",c_mail:"ईमेल या फ़ोन",c_msg:"आपका सवाल",c_send:"सवाल भेजें",
+foot:"ग्राहक सेवा: eduaccessqueries@gmail.com. जानकारी केवल मार्गदर्शन के लिए है। तारीखें और नियम हमेशा आधिकारिक पोर्टल पर जाँचें।",
+open:"वेबसाइट खोलें",apply:"आधिकारिक पोर्टल पर आवेदन करें",who:"कौन आवेदन कर सकता है",
+r_h:"आपके लिए संभावित योजनाएँ",r_none:"इन उत्तरों से कोई केंद्रीय योजना नहीं मिली। कई राज्य अपनी छात्रवृत्तियाँ चलाते हैं, इसलिए अपने स्कूल या राज्य शिक्षा विभाग से पूछें और नीचे पूरी सूची देखें।",
+r_count:"मिलान",r_warn:"यह केवल मार्गदर्शन है। आवेदन से पहले आधिकारिक नियम जाँचें।",
+thanks:"धन्यवाद। आपका सवाल भेज दिया गया है। हम जल्द जवाब देंगे।",
+c_need:"कृपया पहले अपना सवाल लिखें।",
+c_sending:"भेजा जा रहा है...",
+c_fail:"माफ़ कीजिए, भेजा नहीं जा सका। कृपया इंटरनेट जाँचें और दोबारा कोशिश करें।",
+c_setup:"फ़ॉर्म अभी जुड़ा नहीं है। कोड में अपना Formspree लिंक (FORM_URL) या अपना ईमेल (EMAIL) डालें।",
+c_mailto:"आपका ईमेल ऐप खुल रहा है। कृपया वहाँ Send दबाएँ।",
+f_eng:"इंजीनियरिंग",f_hsc:"कक्षा 11-12 (HSC, CBSE)",f_lec:"वीडियो लेक्चर",
+f_mh:"महाराष्ट्र",f_special:"विकलांगता और अनाथ",
+l_state:"मैं जिस राज्य में पढ़ता/पढ़ती हूँ",o_mh:"महाराष्ट्र",o_ostate:"दूसरा राज्य",
+l_special:"विशेष स्थिति",o_sp0:"कोई नहीं",o_sp1:"40% या उससे अधिक विकलांगता",o_sp2:"अनाथ, या माता-पिता को Covid-19 में खोया, या माता-पिता सशस्त्र बलों में शहीद",
+o_t0:"शीर्ष 20% में नहीं",o_t20:"शीर्ष 20%",o_t1:"शीर्ष 1%",
+o_ews:"EWS (सामान्य श्रेणी, प्रमाणपत्र ज़रूरी)",mdbt:"MahaDBT खोलें (महाराष्ट्र)"
+},
+mr:{
+nav_home:"मुख्यपृष्ठ",nav_learn:"मोफत शिक्षण",nav_sch:"शिष्यवृत्ती",nav_skill:"कौशल्ये",nav_help:"मदत",
+eyebrow:"नागरिक सक्षमीकरणासाठी तंत्रज्ञान",
+hero_h:"प्रत्येक विद्यार्थ्याला आपल्यासाठी कोणती मदत उपलब्ध आहे हे माहीत असायला हवे.",
+hero_p:"EduAccess मोफत शिक्षण, सरकारी शिष्यवृत्त्या आणि कौशल्य अभ्यासक्रमांची माहिती एकाच ठिकाणी देते, जेणेकरून महागड्या कोचिंगशिवायही शिक्षण सुरू ठेवता येईल.",
+cta1:"माझी शिष्यवृत्ती तपासा",cta2:"मोफत शिक्षण पहा",
+quote:"<b>समस्या:</b> गावातील एका विद्यार्थ्याला शिक्षण सुरू ठेवायचे आहे, पण कोचिंगचा खर्च परवडत नाही आणि सरकारी शिष्यवृत्ती योजनांची माहिती नाही.",
+p1a:"कोचिंगचा खर्च परवडत नाही",p1b:"मोफत धडे आणि नोट्स",p1c:"सरकारी आणि खुल्या व्यासपीठांवरून पाठ्यपुस्तके, व्हिडिओ व्याख्याने आणि टीव्ही वर्ग.",p1d:"मोफत शिक्षण पहा",
+p2a:"योजनांची माहिती नाही",p2b:"शिष्यवृत्ती शोधक",p2c:"पाच सोप्या प्रश्नांची उत्तरे द्या आणि तुम्ही कोणत्या योजनांसाठी पात्र असू शकता ते पहा.",p2d:"पात्रता तपासा",
+p3a:"डिजिटल आत्मविश्वासाचा अभाव",p3b:"कौशल्य अभ्यासक्रम",p3c:"मोफत डिजिटल साक्षरता आणि रोजगार कौशल्य प्रशिक्षण, ज्यामुळे आत्मविश्वास वाढतो.",p3d:"कौशल्य अभ्यासक्रम पहा",
+learn_e:"मोफत शिक्षण",learn_h:"शाळेपासून महाविद्यालयापर्यंत मोफत शिका",
+learn_p:"खालील सर्व लिंक सरकारी किंवा ना-नफा व्यासपीठांच्या आहेत. बहुतेक फोनवर चालतात आणि अनेकांत हिंदी व इतर भारतीय भाषा उपलब्ध आहेत.",
+search_ph:"शोधा, उदा. गणित किंवा अभियांत्रिकी",f_all:"सर्व",f_school:"शाळा",f_college:"महाविद्यालय",f_tv:"टीव्ही आणि पुस्तके",
+sch_e:"शिष्यवृत्ती",sch_h:"तुम्ही पात्र असू शकता अशा सरकारी शिष्यवृत्त्या शोधा",
+sch_p:"हे तपासणी साधन केंद्र सरकारच्या योजनांच्या नेहमीच्या नियमांनुसार प्राथमिक अंदाज देते. अंतिम पात्रता आणि तारखा अधिकृत पोर्टलवर ठरतात.",
+chk_h:"माझी शिष्यवृत्ती तपासा",l_level:"मी शिकत आहे",o_school:"इयत्ता 9 किंवा 10",o_senior:"इयत्ता 11 किंवा 12",o_college:"महाविद्यालयीन पदवी",o_tech:"पदविका, अभियांत्रिकी किंवा इतर तांत्रिक अभ्यासक्रम",
+l_cat:"प्रवर्ग",o_gen:"सर्वसाधारण",o_obc:"ओबीसी",o_sc:"एससी",o_st:"एसटी",o_min:"अल्पसंख्याक समुदाय (मुस्लिम, ख्रिश्चन, शीख, बौद्ध, जैन, पारशी)",
+l_gender:"लिंग",o_f:"महिला",o_m:"पुरुष",o_o:"इतर",l_income:"कुटुंबाचे वार्षिक उत्पन्न",
+o_i1:"₹1 लाखापर्यंत",o_i2:"₹1 लाख ते ₹2.5 लाख",o_i3:"₹2.5 लाख ते ₹3.5 लाख",o_i4:"₹3.5 लाख ते ₹4.5 लाख",o_i5:"₹4.5 लाख ते ₹8 लाख",o_i6:"₹8 लाखांपेक्षा जास्त",
+l_top:"माझे इयत्ता 12 वीचे गुण, माझ्या बोर्डाच्या तुलनेत",btn_check:"माझ्या योजना दाखवा",
+browse_h:"सर्व योजना",ssearch_ph:"योजना शोधा",f_min:"अल्पसंख्याक",f_girls:"मुली",f_merit:"गुणवत्ता",
+sch_note:"अर्जाच्या तारखा दरवर्षी बदलतात. सध्याच्या तारखांसाठी राष्ट्रीय शिष्यवृत्ती पोर्टल पहा आणि राज्याच्या योजनांबद्दल तुमच्या राज्याच्या शिक्षण विभागाकडेही चौकशी करा.",
+nsp:"राष्ट्रीय शिष्यवृत्ती पोर्टल उघडा",
+skill_e:"कौशल्य विकास",skill_h:"कामासाठी आणि डिजिटल जीवनासाठी कौशल्ये मिळवा",skill_p:"लहान, मोफत किंवा कमी खर्चाचे अभ्यासक्रम, जे विद्यार्थ्यांना तंत्रज्ञान आत्मविश्वासाने वापरण्यास आणि नोकरीसाठी तयारी करण्यास मदत करतात.",
+help_e:"मदत",help_h:"प्रश्न आणि सहाय्य",faq_h:"नेहमीचे प्रश्न",
+q1:"EduAccess वापरणे मोफत आहे का?",a1:"होय. EduAccess कोणतेही शुल्क घेत नाही आणि तुमची कागदपत्रे मागत नाही. ते फक्त तुम्हाला अधिकृत आणि खुल्या व्यासपीठांकडे नेते.",
+q2:"मी EduAccess वर शिष्यवृत्तीसाठी अर्ज करतो/करते का?",a2:"नाही. EduAccess योजना शोधण्यात मदत करते. अर्ज अधिकृत पोर्टलवर करायचा असतो, ज्याची लिंक प्रत्येक कार्डवर आहे.",
+q3:"साधारणपणे कोणती कागदपत्रे लागतात?",a3:"साधारणपणे आधार क्रमांक, तुमच्या नावावरचे बँक खाते, उत्पन्नाचा दाखला, लागू असल्यास जातीचा दाखला आणि तुमची ताजी गुणपत्रिका. प्रत्येक योजनेच्या स्वतःच्या अटी असतात.",
+q4:"माझे इंटरनेट कमकुवत आहे. मी काय वापरू?",a4:"स्वयंप्रभा टीव्ही चॅनेल आणि NCERT ची पुस्तके व्हिडिओ स्ट्रीमिंगशिवायही चालतात. PDF एकदा डाउनलोड करून ऑफलाइन वाचा.",
+c_h:"आम्हाला प्रश्न विचारा",c_name:"तुमचे नाव",c_mail:"ईमेल किंवा फोन",c_msg:"तुमचा प्रश्न",c_send:"प्रश्न पाठवा",
+foot:"ग्राहक सेवा: eduaccessqueries@gmail.com. माहिती केवळ मार्गदर्शनासाठी आहे. तारखा आणि नियम नेहमी अधिकृत पोर्टलवर तपासा.",
+open:"वेबसाइट उघडा",apply:"अधिकृत पोर्टलवर अर्ज करा",who:"कोण अर्ज करू शकतो",
+r_h:"तुमच्यासाठी संभाव्य योजना",r_none:"या उत्तरांनुसार कोणतीही केंद्रीय योजना जुळली नाही. अनेक राज्ये स्वतःच्या शिष्यवृत्त्या चालवतात, म्हणून तुमची शाळा किंवा राज्याच्या शिक्षण विभागाकडे चौकशी करा आणि खाली संपूर्ण यादी पहा.",
+r_count:"जुळणाऱ्या",r_warn:"हे केवळ मार्गदर्शन आहे. अर्ज करण्यापूर्वी अधिकृत नियम तपासा.",
+thanks:"धन्यवाद. तुमचा प्रश्न पाठवला आहे. आम्ही लवकरच उत्तर देऊ.",c_need:"कृपया आधी तुमचा प्रश्न लिहा.",c_sending:"पाठवत आहे...",
+c_fail:"क्षमस्व, पाठवता आले नाही. कृपया इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.",
+c_setup:"फॉर्म अजून जोडलेला नाही. कोडमध्ये तुमची Formspree लिंक (FORM_URL) किंवा तुमचा ईमेल (EMAIL) टाका.",
+c_mailto:"तुमचे ईमेल अॅप उघडत आहे. कृपया तिथे Send दाबा.",
+f_eng:"अभियांत्रिकी",f_hsc:"इयत्ता 11-12 (HSC, CBSE)",f_lec:"व्हिडिओ व्याख्याने",
+f_mh:"महाराष्ट्र",f_special:"दिव्यांग आणि अनाथ",
+l_state:"मी ज्या राज्यात शिकतो/शिकते",o_mh:"महाराष्ट्र",o_ostate:"दुसरे राज्य",
+l_special:"विशेष परिस्थिती",o_sp0:"काहीही नाही",o_sp1:"40% किंवा अधिक दिव्यांगत्व",o_sp2:"अनाथ, किंवा Covid-19 मध्ये पालक गमावले, किंवा पालक सशस्त्र दलांत शहीद",
+o_t0:"पहिल्या 20% मध्ये नाही",o_t20:"पहिल्या 20%",o_t1:"पहिल्या 1%",
+o_ews:"EWS (सर्वसाधारण प्रवर्ग, प्रमाणपत्र आवश्यक)",mdbt:"MahaDBT उघडा (महाराष्ट्र)"
+}};
+
+// Paste your own Formspree link here (see steps), for example https://formspree.io/f/abcdwxyz
+var FORM_URL="https://formspree.io/f/YOUR_FORM_ID";
+// Optional backup: put your email here (for example "you@gmail.com"). If FORM_URL is not set, the button opens the email app with the question filled in.
+var EMAIL="eduaccessqueries@gmail.com";
+var NSP="https://scholarships.gov.in";
+var LEARN=[
+ {n:"DIKSHA",u:"https://diksha.gov.in",d:{en:"Government app with lessons and textbook content for Classes 1 to 12 in many languages.",hi:"कक्षा 1 से 12 तक के पाठ और पाठ्यपुस्तक सामग्री वाला सरकारी ऐप, कई भाषाओं में।",mr:"इयत्ता 1 ते 12 साठी अनेक भाषांतील धडे आणि पाठ्यपुस्तक सामग्री असलेले सरकारी अॅप."},t:["school","hsc"]},
+ {n:"SWAYAM",u:"https://swayam.gov.in",d:{en:"Free online courses from school level to postgraduate, taught by university teachers. A certificate exam has a fee.",hi:"स्कूल से स्नातकोत्तर स्तर तक मुफ़्त ऑनलाइन कोर्स। प्रमाणपत्र परीक्षा के लिए शुल्क है।",mr:"शाळेपासून पदव्युत्तर स्तरापर्यंतचे मोफत ऑनलाइन अभ्यासक्रम, विद्यापीठातील शिक्षकांनी शिकवलेले. प्रमाणपत्र परीक्षेसाठी शुल्क आहे."},t:["school","college","eng","hsc","lec"]},
+ {n:"SWAYAM Prabha",u:"https://www.swayamprabha.gov.in",d:{en:"Educational TV channels that run lectures all day, useful where internet is slow.",hi:"पूरे दिन व्याख्यान दिखाने वाले शैक्षिक टीवी चैनल, जहाँ इंटरनेट धीमा हो वहाँ उपयोगी।",mr:"दिवसभर व्याख्याने दाखवणारे शैक्षणिक टीव्ही चॅनेल, जिथे इंटरनेट संथ असते तिथे उपयुक्त."},t:["tv","school","college","hsc","lec"]},
+ {n:"NPTEL",u:"https://nptel.ac.in",d:{en:"Video lectures and notes from the IITs and IISc on engineering, science and humanities.",hi:"IIT और IISc के इंजीनियरिंग, विज्ञान और मानविकी पर वीडियो लेक्चर और नोट्स।",mr:"अभियांत्रिकी, विज्ञान आणि मानव्यशास्त्रावरील IIT आणि IISc कडून व्हिडिओ व्याख्याने आणि नोट्स."},t:["college","eng","lec"]},
+ {n:"NCERT textbooks",u:"https://ncert.nic.in/textbook.php",d:{en:"Official NCERT textbooks for Classes 1 to 12 as free PDFs, to download and read offline.",hi:"कक्षा 1 से 12 की आधिकारिक NCERT पाठ्यपुस्तकें मुफ़्त PDF में, ऑफ़लाइन पढ़ने के लिए।",mr:"इयत्ता 1 ते 12 ची अधिकृत NCERT पाठ्यपुस्तके मोफत PDF स्वरूपात, डाउनलोड करून ऑफलाइन वाचण्यासाठी."},t:["tv","school","hsc"]},
+ {n:"ePathshala",u:"https://epathshala.nic.in",d:{en:"NCERT app with e-books and learning material for students and teachers.",hi:"छात्रों और शिक्षकों के लिए ई-पुस्तकों और सामग्री वाला NCERT ऐप।",mr:"विद्यार्थी आणि शिक्षकांसाठी ई-पुस्तके आणि अभ्यास साहित्य असलेले NCERT अॅप."},t:["school","tv","hsc"]},
+ {n:"Khan Academy",u:"https://www.khanacademy.org",d:{en:"Free maths, science and exam practice with step-by-step videos. Some content is in Hindi.",hi:"चरण-दर-चरण वीडियो के साथ मुफ़्त गणित, विज्ञान और अभ्यास। कुछ सामग्री हिन्दी में है।",mr:"टप्प्याटप्प्याने समजावणाऱ्या व्हिडिओंसह मोफत गणित, विज्ञान आणि परीक्षा सराव. काही सामग्री हिंदीत आहे."},t:["school","hsc","lec"]},
+ {n:"National Digital Library of India",u:"https://ndl.iitkgp.ac.in",d:{en:"A large free library of books, papers and videos for school, college and exam preparation.",hi:"स्कूल, कॉलेज और परीक्षा की तैयारी के लिए पुस्तकों, शोधपत्रों और वीडियो की बड़ी मुफ़्त लाइब्रेरी।",mr:"शाळा, महाविद्यालय आणि परीक्षेच्या तयारीसाठी पुस्तके, शोधनिबंध आणि व्हिडिओंची मोठी मोफत लायब्ररी."},t:["school","college","eng","hsc"]},
+ {n:"IIT-PAL video lectures",u:"https://iitpal.iitd.ac.in",d:{en:"Free video lectures by IIT professors on Physics, Chemistry, Maths and Biology for Classes 11 and 12, useful for HSC, CBSE, JEE and NEET.",hi:"IIT प्रोफ़ेसरों द्वारा कक्षा 11 और 12 के भौतिकी, रसायन, गणित और जीवविज्ञान पर मुफ़्त वीडियो लेक्चर, HSC, CBSE, JEE और NEET के लिए उपयोगी।",mr:"IIT प्राध्यापकांनी इयत्ता 11 आणि 12 साठी भौतिकशास्त्र, रसायनशास्त्र, गणित आणि जीवशास्त्रावर घेतलेली मोफत व्हिडिओ व्याख्याने, HSC, CBSE, JEE आणि NEET साठी उपयुक्त."},t:["hsc","lec","tv"]},
+ {n:"SATHEE (IIT Kanpur)",u:"https://sathee.iitk.ac.in",d:{en:"Free self-assessment and exam preparation portal with IIT Kanpur, with lectures and tests for JEE, NEET and other entrance exams.",hi:"IIT कानपुर के साथ मुफ़्त स्व-मूल्यांकन और परीक्षा तैयारी पोर्टल, JEE, NEET और अन्य प्रवेश परीक्षाओं के लिए लेक्चर और टेस्ट।",mr:"IIT कानपूरसह मोफत स्व-मूल्यांकन आणि परीक्षा तयारी पोर्टल, JEE, NEET आणि इतर प्रवेश परीक्षांसाठी व्याख्याने आणि चाचण्या."},t:["hsc","lec","eng"]},
+ {n:"CBSE Academic",u:"https://cbseacademic.nic.in",d:{en:"Official CBSE site with sample papers, marking schemes, curriculum and previous-year papers for Classes 9 to 12.",hi:"कक्षा 9 से 12 के लिए नमूना प्रश्नपत्र, अंकन योजना, पाठ्यक्रम और पिछले वर्षों के प्रश्नपत्रों वाली CBSE की आधिकारिक साइट।",mr:"इयत्ता 9 ते 12 साठी नमुना प्रश्नपत्रिका, गुणदान योजना, अभ्यासक्रम आणि मागील वर्षांच्या प्रश्नपत्रिका असलेली CBSE ची अधिकृत साइट."},t:["hsc","school"]},
+ {n:"Balbharati (Maharashtra Board books)",u:"https://ebalbharati.in",d:{en:"Official Maharashtra State Board textbooks for Classes 1 to 12 as free PDFs, useful for HSC and SSC students.",hi:"कक्षा 1 से 12 की महाराष्ट्र राज्य बोर्ड की आधिकारिक पाठ्यपुस्तकें मुफ़्त PDF में, HSC और SSC छात्रों के लिए उपयोगी।",mr:"इयत्ता 1 ते 12 ची महाराष्ट्र राज्य मंडळाची अधिकृत पाठ्यपुस्तके मोफत PDF स्वरूपात, HSC आणि SSC विद्यार्थ्यांसाठी उपयुक्त."},t:["hsc","school"]},
+ {n:"PM eVidya",u:"https://pmevidya.education.gov.in",d:{en:"Government umbrella programme that brings DIKSHA, TV channels, radio and online coaching for JEE and NEET together in one place.",hi:"सरकारी कार्यक्रम जो DIKSHA, टीवी चैनल, रेडियो और JEE-NEET की ऑनलाइन कोचिंग को एक जगह लाता है।",mr:"DIKSHA, टीव्ही चॅनेल, रेडिओ आणि JEE-NEET साठी ऑनलाइन कोचिंग एकाच ठिकाणी आणणारा सरकारी उपक्रम."},t:["school","hsc","lec","tv"]},
+ {n:"Virtual Labs",u:"https://www.vlab.co.in",d:{en:"Do science and engineering experiments online, built by IITs and other institutes under the Ministry of Education. Helpful when your college lab is limited.",hi:"शिक्षा मंत्रालय के तहत IIT और अन्य संस्थानों के बनाए ऑनलाइन विज्ञान और इंजीनियरिंग प्रयोग, कॉलेज की लैब सीमित हो तो उपयोगी।",mr:"शिक्षण मंत्रालयांतर्गत IIT आणि इतर संस्थांनी बनवलेले ऑनलाइन विज्ञान व अभियांत्रिकी प्रयोग, महाविद्यालयातील प्रयोगशाळा मर्यादित असल्यास उपयुक्त."},t:["eng","college"]},
+ {n:"Spoken Tutorial (IIT Bombay)",u:"https://spoken-tutorial.org",d:{en:"Free video tutorials from IIT Bombay on programming, software and tools such as Python, C, Java and Linux, with Indian-language audio.",hi:"IIT बॉम्बे के Python, C, Java और Linux जैसे प्रोग्रामिंग और सॉफ़्टवेयर पर मुफ़्त वीडियो ट्यूटोरियल, भारतीय भाषाओं में आवाज़ के साथ।",mr:"IIT मुंबईचे Python, C, Java आणि Linux यांसारख्या प्रोग्रॅमिंग व सॉफ्टवेअरवरील मोफत व्हिडिओ ट्यूटोरियल, भारतीय भाषांतील आवाजासह."},t:["eng","college","lec"]},
+ {n:"MIT OpenCourseWare",u:"https://ocw.mit.edu",d:{en:"Free lecture videos, notes and problem sets from real MIT courses in engineering, computer science, maths and science.",hi:"MIT के असली कोर्सों के इंजीनियरिंग, कंप्यूटर साइंस, गणित और विज्ञान के मुफ़्त लेक्चर वीडियो, नोट्स और अभ्यास सेट।",mr:"MIT च्या प्रत्यक्ष अभ्यासक्रमांतील अभियांत्रिकी, संगणकशास्त्र, गणित आणि विज्ञानाचे मोफत व्याख्यान व्हिडिओ, नोट्स आणि सराव संच."},t:["eng","college","lec"]},
+ {n:"Harvard CS50",u:"https://cs50.harvard.edu/x",d:{en:"Harvard's popular free computer science course with video lectures, for beginners who want to learn programming.",hi:"शुरुआती छात्रों के लिए हार्वर्ड का लोकप्रिय मुफ़्त कंप्यूटर साइंस कोर्स, वीडियो लेक्चर के साथ।",mr:"प्रोग्रॅमिंग शिकू इच्छिणाऱ्या नवशिक्यांसाठी हार्वर्डचा लोकप्रिय मोफत संगणकशास्त्र अभ्यासक्रम, व्हिडिओ व्याख्यानांसह."},t:["eng","lec"]},
+ {n:"freeCodeCamp",u:"https://www.freecodecamp.org",d:{en:"Non-profit with free coding lessons and long video courses on web development, Python, data and more.",hi:"वेब डेवलपमेंट, Python, डेटा आदि पर मुफ़्त कोडिंग पाठ और लंबे वीडियो कोर्स वाली गैर-लाभकारी संस्था।",mr:"वेब डेव्हलपमेंट, Python, डेटा इत्यादींवर मोफत कोडिंग धडे आणि लांब व्हिडिओ अभ्यासक्रम देणारी ना-नफा संस्था."},t:["eng","lec"]}
+];
+var SCH=[
+ {n:"Pre- and Post-Matric Scholarship for SC students",g:["sc"],lv:["school","senior","college","tech"],inc:2.5,
+  d:{en:"For Scheduled Caste students from Class 9 onward, to support fees and study costs. Family income up to ₹2.5 lakh.",hi:"कक्षा 9 से आगे के अनुसूचित जाति के छात्रों के लिए, फ़ीस और पढ़ाई के खर्च में मदद। पारिवारिक आय ₹2.5 लाख तक।",mr:"इयत्ता 9 पासून पुढील अनुसूचित जातीच्या विद्यार्थ्यांसाठी, शुल्क आणि अभ्यासाच्या खर्चात मदत. कुटुंबाचे उत्पन्न ₹2.5 लाखांपर्यंत."},
+  m:function(f){return f.cat==="sc"&&f.income<=2.5}},
+ {n:"Pre- and Post-Matric Scholarship for ST students",g:["st"],lv:["school","senior","college","tech"],inc:2.5,
+  d:{en:"For Scheduled Tribe students from Class 9 onward. Family income up to ₹2.5 lakh.",hi:"कक्षा 9 से आगे के अनुसूचित जनजाति के छात्रों के लिए। पारिवारिक आय ₹2.5 लाख तक।",mr:"इयत्ता 9 पासून पुढील अनुसूचित जमातीच्या विद्यार्थ्यांसाठी. कुटुंबाचे उत्पन्न ₹2.5 लाखांपर्यंत."},
+  m:function(f){return f.cat==="st"&&f.income<=2.5}},
+ {n:"PM YASASVI for OBC, EBC and DNT students",g:["obc"],lv:["school","senior","college","tech"],inc:2.5,
+  d:{en:"Support for OBC, EBC and denotified tribe students, from school to higher education. Family income up to ₹2.5 lakh.",hi:"ओबीसी, ईबीसी और विमुक्त जनजाति के छात्रों के लिए, स्कूल से उच्च शिक्षा तक। पारिवारिक आय ₹2.5 लाख तक।",mr:"ओबीसी, ईबीसी आणि विमुक्त जमातीच्या विद्यार्थ्यांसाठी, शाळेपासून उच्च शिक्षणापर्यंत. कुटुंबाचे उत्पन्न ₹2.5 लाखांपर्यंत."},
+  m:function(f){return f.cat==="obc"&&f.income<=2.5}},
+ {n:"Minority scholarships (pre-matric, post-matric, merit-cum-means)",g:["minority"],lv:["school","senior","college","tech"],inc:2.5,
+  d:{en:"For students of notified minority communities. Family income limit is ₹1 lakh for pre- and post-matric, and ₹2.5 lakh for merit-cum-means in professional and technical courses.",hi:"अधिसूचित अल्पसंख्यक समुदायों के छात्रों के लिए। प्री- और पोस्ट-मैट्रिक में आय सीमा ₹1 लाख और व्यावसायिक व तकनीकी कोर्स की मेरिट-कम-मीन्स में ₹2.5 लाख।",mr:"अधिसूचित अल्पसंख्याक समुदायांच्या विद्यार्थ्यांसाठी. प्री- आणि पोस्ट-मॅट्रिकसाठी उत्पन्न मर्यादा ₹1 लाख आणि व्यावसायिक व तांत्रिक अभ्यासक्रमांतील मेरिट-कम-मीन्ससाठी ₹2.5 लाख."},
+  m:function(f){return f.cat==="minority"&&(f.income<=1||(f.income<=2.5&&(f.level==="college"||f.level==="tech")))}},
+ {n:"Central Sector Scholarship for College and University Students",g:["merit"],lv:["college","tech"],inc:4.5,
+  d:{en:"For students who scored in the top 20% in Class 12 and study a regular degree. Family income up to ₹4.5 lakh.",hi:"कक्षा 12 में शीर्ष 20% में आने वाले और नियमित डिग्री पढ़ने वाले छात्रों के लिए। पारिवारिक आय ₹4.5 लाख तक।",mr:"इयत्ता 12 वीत पहिल्या 20% मध्ये आलेल्या आणि नियमित पदवी शिकणाऱ्या विद्यार्थ्यांसाठी. कुटुंबाचे उत्पन्न ₹4.5 लाखांपर्यंत."},
+  m:function(f){return f.top&&(f.level==="college"||f.level==="tech")&&f.income<=4.5}},
+ {n:"AICTE Pragati Scholarship for girls",g:["girls"],lv:["tech"],inc:8,
+  d:{en:"For girl students in AICTE-approved diploma and degree technical courses. Family income up to ₹8 lakh.",hi:"AICTE से स्वीकृत डिप्लोमा और डिग्री तकनीकी कोर्स में छात्राओं के लिए। पारिवारिक आय ₹8 लाख तक।",mr:"AICTE मान्यताप्राप्त पदविका आणि पदवी तांत्रिक अभ्यासक्रमातील विद्यार्थिनींसाठी. कुटुंबाचे उत्पन्न ₹8 लाखांपर्यंत."},
+  m:function(f){return f.gender==="f"&&f.level==="tech"&&f.income<=8}},
+ {n:"National Means-cum-Merit Scholarship",g:["merit"],lv:["school","senior"],inc:3.5,
+  d:{en:"For talented students from low-income families to continue Classes 9 to 12. You must have cleared the selection test in Class 8. Family income up to ₹3.5 lakh.",hi:"कम आय वाले परिवारों के प्रतिभाशाली छात्रों के लिए, कक्षा 9 से 12 तक। कक्षा 8 में चयन परीक्षा पास होना ज़रूरी है। पारिवारिक आय ₹3.5 लाख तक।",mr:"कमी उत्पन्न असलेल्या कुटुंबांतील गुणवान विद्यार्थ्यांसाठी, इयत्ता 9 ते 12 पर्यंत. इयत्ता 8 मध्ये निवड परीक्षा उत्तीर्ण असणे आवश्यक. कुटुंबाचे उत्पन्न ₹3.5 लाखांपर्यंत."},
+  m:function(f){return(f.level==="school"||f.level==="senior")&&f.income<=3.5}},
+ {n:"Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulk Shishyavrutti Yojana (EBC and EWS), Maharashtra",u:"https://mahadbt.maharashtra.gov.in",g:["ebc","ews","mh"],d:{en:"Maharashtra fee concession for open-category, EBC and EWS students in higher and technical education whose family income is up to ₹8 lakh. It reimburses part of the tuition and exam fees, and the share depends on income and course. Technical courses need admission through CAP.",hi:"महाराष्ट्र में उच्च और तकनीकी शिक्षा के खुली श्रेणी, EBC और EWS छात्रों के लिए फ़ीस में रियायत, जिनकी पारिवारिक आय ₹8 लाख तक है। ट्यूशन और परीक्षा फ़ीस का एक हिस्सा लौटाया जाता है, जो आय और कोर्स पर निर्भर है। तकनीकी कोर्स में CAP से प्रवेश ज़रूरी है।",mr:"महाराष्ट्रात उच्च आणि तांत्रिक शिक्षणातील खुल्या प्रवर्गातील, EBC आणि EWS विद्यार्थ्यांसाठी फी सवलत, ज्यांचे कौटुंबिक उत्पन्न ₹8 लाखांपर्यंत आहे. शिक्षण व परीक्षा शुल्काचा काही भाग परत मिळतो, तो उत्पन्न आणि अभ्यासक्रमावर अवलंबून असतो. तांत्रिक अभ्यासक्रमासाठी CAP द्वारे प्रवेश आवश्यक."},
+  m:function(f){return f.state==="mh"&&(f.cat==="general"||f.cat==="ews")&&f.income<=8&&(f.level==="college"||f.level==="tech")}},
+ {n:"Maharashtra OBC fee freeship (tuition and exam fees)",u:"https://mahadbt.maharashtra.gov.in",g:["obc","mh"],d:{en:"Maharashtra reimburses tuition and exam fees for OBC students in higher and technical education whose family income is up to ₹8 lakh. 75% attendance is required.",hi:"महाराष्ट्र में उच्च और तकनीकी शिक्षा के OBC छात्रों की ट्यूशन और परीक्षा फ़ीस की प्रतिपूर्ति, जिनकी पारिवारिक आय ₹8 लाख तक है। 75% उपस्थिति ज़रूरी है।",mr:"महाराष्ट्रात उच्च आणि तांत्रिक शिक्षणातील ओबीसी विद्यार्थ्यांच्या शिक्षण व परीक्षा शुल्काची परतफेड, ज्यांचे कौटुंबिक उत्पन्न ₹8 लाखांपर्यंत आहे. 75% उपस्थिती आवश्यक."},
+  m:function(f){return f.state==="mh"&&f.cat==="obc"&&f.income<=8&&(f.level==="college"||f.level==="tech")}},
+ {n:"Dr. Panjabrao Deshmukh Hostel Maintenance Allowance, Maharashtra",u:"https://mahadbt.maharashtra.gov.in",g:["ebc","ews","mh"],d:{en:"Maharashtra allowance for students who live away from home for higher education and could not get a government hostel seat, paid for about 10 months a year. The amount depends on the city. Check the exact rules on MahaDBT.",hi:"महाराष्ट्र में उन छात्रों के लिए भत्ता जो उच्च शिक्षा के लिए घर से दूर रहते हैं और जिन्हें सरकारी छात्रावास में जगह नहीं मिली, साल में लगभग 10 महीने। राशि शहर पर निर्भर है। सटीक नियम MahaDBT पर जाँचें।",mr:"उच्च शिक्षणासाठी घरापासून दूर राहणाऱ्या आणि सरकारी वसतिगृहात जागा न मिळालेल्या महाराष्ट्रातील विद्यार्थ्यांसाठी भत्ता, वर्षातून सुमारे 10 महिने. रक्कम शहरावर अवलंबून. अचूक नियम MahaDBT वर तपासा."},
+  m:function(f){return f.state==="mh"&&(f.cat==="general"||f.cat==="ews")&&f.income<=8&&(f.level==="college"||f.level==="tech")}},
+ {n:"AICTE Saksham Scholarship for specially-abled students",u:"https://scholarships.gov.in",g:["special"],d:{en:"For students with a disability of 40% or more in AICTE-approved degree or diploma courses, about ₹50,000 per year. Family income up to ₹8 lakh. You cannot get it together with another scholarship.",hi:"AICTE से स्वीकृत डिग्री या डिप्लोमा कोर्स में 40% या अधिक विकलांगता वाले छात्रों के लिए, लगभग ₹50,000 प्रति वर्ष। पारिवारिक आय ₹8 लाख तक। इसे किसी अन्य छात्रवृत्ति के साथ नहीं ले सकते।",mr:"AICTE मान्यताप्राप्त पदवी किंवा पदविका अभ्यासक्रमातील 40% किंवा अधिक दिव्यांगत्व असलेल्या विद्यार्थ्यांसाठी, सुमारे ₹50,000 प्रति वर्ष. कौटुंबिक उत्पन्न ₹8 लाखांपर्यंत. इतर शिष्यवृत्तीसोबत मिळत नाही."},
+  m:function(f){return f.level==="tech"&&f.special==="disability"&&f.income<=8}},
+ {n:"AICTE Swanath Scholarship",u:"https://scholarships.gov.in",g:["special"],d:{en:"For technical degree or diploma students who are orphans, lost a parent to Covid-19, or whose parent was martyred in the Armed Forces or paramilitary, about ₹50,000 per year. Check the income and other rules on the portal.",hi:"तकनीकी डिग्री या डिप्लोमा के उन छात्रों के लिए जो अनाथ हैं, जिन्होंने Covid-19 में माता-पिता को खोया या जिनके माता-पिता सशस्त्र या अर्धसैनिक बलों में शहीद हुए, लगभग ₹50,000 प्रति वर्ष। आय और अन्य नियम पोर्टल पर जाँचें।",mr:"तांत्रिक पदवी किंवा पदविकेचे जे विद्यार्थी अनाथ आहेत, ज्यांनी Covid-19 मध्ये पालक गमावले किंवा ज्यांचे पालक सशस्त्र किंवा निमलष्करी दलांत शहीद झाले, त्यांच्यासाठी सुमारे ₹50,000 प्रति वर्ष. उत्पन्न आणि इतर नियम पोर्टलवर तपासा."},
+  m:function(f){return f.level==="tech"&&f.special==="orphan"}},
+ {n:"INSPIRE Scholarship for Higher Education (SHE)",u:"https://www.online-inspire.gov.in",g:["merit"],d:{en:"For students in the top 1% of their Class 12 board who join a BSc, BS or Integrated MSc in basic and natural sciences in the same year, about ₹80,000 per year. Age 17 to 22.",hi:"कक्षा 12 में अपने बोर्ड के शीर्ष 1% में आने वाले और उसी वर्ष मूल व प्राकृतिक विज्ञान में BSc, BS या इंटीग्रेटेड MSc में प्रवेश लेने वाले छात्रों के लिए, लगभग ₹80,000 प्रति वर्ष। आयु 17 से 22 वर्ष।",mr:"इयत्ता 12 वीत आपल्या बोर्डाच्या पहिल्या 1% मध्ये आलेल्या आणि त्याच वर्षी मूलभूत व नैसर्गिक विज्ञानातील BSc, BS किंवा इंटिग्रेटेड MSc ला प्रवेश घेणाऱ्या विद्यार्थ्यांसाठी, सुमारे ₹80,000 प्रति वर्ष. वय 17 ते 22 वर्षे."},
+  m:function(f){return f.top1&&f.level==="college"}}
+];
+var SKILL=[
+ {n:"Skill India Digital Hub",u:"https://www.skillindiadigital.gov.in",d:{en:"Government platform to find skill courses, training centres and jobs.",hi:"कौशल कोर्स, प्रशिक्षण केंद्र और नौकरियाँ खोजने का सरकारी प्लेटफ़ॉर्म।",mr:"अभ्यासक्रम, प्रशिक्षण केंद्रे आणि नोकऱ्या शोधण्यासाठी सरकारी व्यासपीठ."}},
+ {n:"PMGDISHA",u:"https://www.pmgdisha.in",d:{en:"Digital literacy training for rural citizens: using a phone, the internet and online services.",hi:"ग्रामीण नागरिकों के लिए डिजिटल साक्षरता प्रशिक्षण: फ़ोन, इंटरनेट और ऑनलाइन सेवाओं का उपयोग।",mr:"ग्रामीण नागरिकांसाठी डिजिटल साक्षरता प्रशिक्षण: फोन, इंटरनेट आणि ऑनलाइन सेवांचा वापर."}},
+ {n:"FutureSkills Prime",u:"https://www.futureskillsprime.in",d:{en:"Courses in new technology areas such as data, cloud and cyber security, with free options.",hi:"डेटा, क्लाउड और साइबर सुरक्षा जैसे नए तकनीकी क्षेत्रों के कोर्स, कुछ मुफ़्त।",mr:"डेटा, क्लाउड आणि सायबर सुरक्षा यांसारख्या नवीन तंत्रज्ञान क्षेत्रांतील अभ्यासक्रम, काही मोफत."}},
+ {n:"SWAYAM skill and career courses",u:"https://swayam.gov.in",d:{en:"Free courses on communication, computing and career subjects that you can take at your own pace.",hi:"संचार, कंप्यूटर और करियर विषयों के मुफ़्त कोर्स, अपनी गति से करें।",mr:"संवाद, संगणक आणि करिअर विषयांवरील मोफत अभ्यासक्रम, तुमच्या गतीने करा."}}
+];
+
+var lang="en", lf="all", sf="all", lastRes=null;
+function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(function(e){var v=t(e.getAttribute("data-i"));if(e.getAttribute("data-i")==="quote")e.innerHTML=v;else e.textContent=v});
+  document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.getAttribute("data-ph"))});
+  $("l-en").setAttribute("aria-pressed",lang==="en");$("l-hi").setAttribute("aria-pressed",lang==="hi");$("l-mr").setAttribute("aria-pressed",lang==="mr");
+  renderLearn();renderSch();renderSkills();if(lastRes)showResults(lastRes);
+}
+function renderLearn(){
+  var q=$("lsearch").value.trim().toLowerCase();
+  var rows=LEARN.filter(function(r){return(lf==="all"||r.t.indexOf(lf)>-1)&&(!q||(r.n+" "+r.d.en+" "+r.d.hi).toLowerCase().indexOf(q)>-1)});
+  $("lgrid").innerHTML=rows.length?rows.map(function(r){return '<div class="card"><h3>'+esc(r.n)+'</h3><p>'+esc(r.d[lang])+'</p><a class="go" href="'+r.u+'" target="_blank" rel="noopener">'+t("open")+'</a></div>'}).join(""):'<div class="empty">—</div>';
+}
+function schCard(s){
+  return '<div class="card"><h3>'+esc(s.n)+'</h3><p>'+esc(s.d[lang])+'</p><a class="go" href="'+(s.u||NSP)+'" target="_blank" rel="noopener">'+t("apply")+'</a></div>';
+}
+function renderSch(){
+  var q=$("ssearch").value.trim().toLowerCase();
+  var rows=SCH.filter(function(s){return(sf==="all"||s.g.indexOf(sf)>-1)&&(!q||(s.n+" "+s.d.en+" "+s.d.hi).toLowerCase().indexOf(q)>-1)});
+  $("sgrid").innerHTML=rows.length?rows.map(schCard).join(""):'<div class="empty">—</div>';
+}
+function renderSkills(){
+  $("kgrid").innerHTML=SKILL.map(function(r){return '<div class="card"><h3>'+esc(r.n)+'</h3><p>'+esc(r.d[lang])+'</p><a class="go" href="'+r.u+'" target="_blank" rel="noopener">'+t("open")+'</a></div>'}).join("");
+}
+function showResults(f){
+  var hits=SCH.filter(function(s){return s.m(f)});
+  var h='<h3>'+t("r_h")+' ('+hits.length+' '+t("r_count")+')</h3>';
+  if(hits.length){h+=hits.map(function(s){return '<div class="hit"><h3>'+esc(s.n)+'</h3><p>'+esc(s.d[lang])+'</p><p style="margin-top:8px"><a href="'+(s.u||NSP)+'" target="_blank" rel="noopener"><b>'+t("apply")+'</b></a></p></div>'}).join("")}
+  else{h+='<div class="empty">'+t("r_none")+'</div>'}
+  h+='<p class="note">'+t("r_warn")+'</p>';
+  $("res").innerHTML=h;
+}
+function chips(box,cb){
+  $(box).addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;
+    $(box).querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b)});cb(b.getAttribute("data-f"))});
+}
+chips("lchips",function(v){lf=v;renderLearn()});
+chips("schips",function(v){sf=v;renderSch()});
+$("lsearch").addEventListener("input",renderLearn);
+$("ssearch").addEventListener("input",renderSch);
+$("l-en").addEventListener("click",function(){lang="en";applyLang()});
+$("l-hi").addEventListener("click",function(){lang="hi";applyLang()});
+$("l-mr").addEventListener("click",function(){lang="mr";applyLang()});
+$("chk").addEventListener("submit",function(e){
+  e.preventDefault();
+  lastRes={level:$("level").value,cat:$("cat").value,gender:$("gender").value,income:parseFloat($("income").value),top:$("top").value!=="0",top1:$("top").value==="1",state:$("state").value,special:$("special").value};
+  showResults(lastRes);$("res").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("contact").addEventListener("submit",function(e){
+  e.preventDefault();
+  var form=e.currentTarget, ok=$("cok"), btn=form.querySelector("button[type=submit]");
+  var msg=$("cmsg").value.trim();
+  ok.hidden=false;
+  if(!msg){ok.textContent=t("c_need");return}
+  if(FORM_URL.indexOf("YOUR_FORM_ID")>-1){
+    if(EMAIL){
+      var body="Name: "+$("cname").value.trim()+"\nContact: "+$("cmail").value.trim()+"\n\n"+msg;
+      window.location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("EduAccess question")+"&body="+encodeURIComponent(body);
+      ok.textContent=t("c_mailto");
+    }else{ok.textContent=t("c_setup")}
+    return;
+  }
+  ok.textContent=t("c_sending");btn.disabled=true;
+  fetch(FORM_URL,{
+    method:"POST",
+    headers:{"Accept":"application/json","Content-Type":"application/json"},
+    body:JSON.stringify({name:$("cname").value.trim(),contact:$("cmail").value.trim(),message:msg})
+  }).then(function(r){
+    if(!r.ok)throw new Error("send failed");
+    ok.textContent=t("thanks");form.reset();
+  }).catch(function(){
+    ok.textContent=t("c_fail");
+  }).then(function(){btn.disabled=false});
+});
+applyLang();
+})();
+</script>
+
+</body>
+</html>
